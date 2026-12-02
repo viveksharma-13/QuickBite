@@ -1,116 +1,291 @@
-# QuickBite - Food Management System
+# QuickBite
 
-**QuickBite** is a fully responsive web-based food management system designed to simplify online food ordering and management. It provides an intuitive user interface for customers to explore the menu, add items to the cart, view the total cost, and proceed to checkout with Stripe payment integration. On the administrative side, QuickBite allows administrators to manage the menu by adding, updating, and removing items, as well as tracking orders and updating order statuses efficiently.
+**Full-stack food delivery platform** with customer-facing React app, admin dashboard, and Express/MongoDB backend with Stripe payments.
 
-**Tech Stack**:  
-- **Frontend**: Vite + React
-- **Backend**: Express.js, Node.js
-- **Database**: MongoDB
-- **Payment Gateway**: Stripe
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20App-00D4AA?style=for-the-badge&logo=vercel)](https://viveksharma.dev)
+[![Admin Demo](https://img.shields.io/badge/Admin%20Dashboard-Open-85EA2D?style=for-the-badge&logo=react)](https://viveksharma.dev)
+[![API](https://img.shields.io/badge/API-Express-FF6B6B?style=for-the-badge&logo=express)](https://quickbite-api.onrender.com)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github)](https://github.com/viveksharma-13/QuickBite)
 
-## Features
-- **User**: Browse the menu, add items to cart, view total, and checkout for payment.
-- **Admin**: Add, remove, and list products; manage orders and update order status.
-- Fully responsive interface adaptable to any device.
+---
 
-## Setup Instructions
+## Overview
 
-### 1. Project Structure
-This repository contains three main folders:
-   - **Frontend**: Contains the user interface code.
-   - **Backend**: Manages backend logic, including database operations and authentication.
-   - **Admin**: Contains the admin interface.
+QuickBite is a complete food ordering system with three components: a customer frontend for browsing and ordering, an admin dashboard for menu/order management, and a REST API backend with JWT authentication and Stripe integration.
 
-### 2. Prerequisites
-- **Node.js** and **npm** installed on your machine.
-- **MongoDB** account with a configured cluster.
-- **Stripe** account for payment functionality.
+### Key Capabilities
 
-### 3. Steps to Clone and Run Locally
+- **Customer App** — Browse menu, cart, checkout with Stripe, order history
+- **Admin Dashboard** — Product CRUD, order management, status updates
+- **Backend API** — Express.js, MongoDB, JWT auth, Stripe webhooks
+- **Payments** — Stripe Checkout integration
+- **Responsive** — Mobile-first design across all interfaces
 
-#### Step 1: Clone the Repository
-```bash
-git clone https://github.com/yourusername/QuickBite.git
+---
+
+## Tech Stack
+
+| Component | Technology |
+|-----------|------------|
+| **Customer Frontend** | React 18, Vite, React Router, Axios |
+| **Admin Dashboard** | React 18, Vite, React Router |
+| **Backend** | Express.js, Node.js, MongoDB/Mongoose |
+| **Auth** | JWT (jsonwebtoken), bcrypt |
+| **Payments** | Stripe |
+| **Database** | MongoDB Atlas |
+| **Deployment** | Vercel (frontends), Render (backend) |
+
+---
+
+## Architecture
+
 ```
-Or download the zip file and extract it.
+┌─────────────────┐     ┌─────────────────┐
+│  Customer App   │     │  Admin Dashboard │
+│   (Vercel)      │     │   (Vercel)       │
+└────────┬────────┘     └────────┬────────┘
+         │                       │
+         └───────────┬───────────┘
+                     ▼
+            ┌─────────────────┐
+            │  Express API    │
+            │   (Render)      │
+            └────────┬────────┘
+                     │
+            ┌────────┴────────┐
+            ▼                 ▼
+      ┌───────────┐    ┌───────────┐
+      │  MongoDB  │    │  Stripe   │
+      │  (Atlas)  │    │ (Webhooks)│
+      └───────────┘    └───────────┘
+```
 
-#### Step 2: Frontend Setup (User Interface)
-1. Navigate to the `Frontend` folder:
-   ```bash
-   cd QuickBite/Frontend
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm run dev
-   ```
-4. Open the localhost link from the console to view the frontend interface.
+---
 
-#### Step 3: Backend Setup
-1. Configure MongoDB:
-   - Create a MongoDB account and set up a cluster.
-   - Obtain the MongoDB connection URI and add it to `db.js` in `Backend/config`.
-2. Configure Environment Variables:
-   - Create a `.env` file in the `Backend` folder and add the following keys:
-     ```plaintext
-     JWT_SECRET="random#secret"
-     STRIPE_SECRET_KEY="your_stripe_secret_key"
-     ```
-3. Start the backend server:
-   - In a new terminal, navigate to the `Backend` folder:
-     ```bash
-     cd QuickBite/Backend
-     ```
-   - Start the backend server:
-     ```bash
-     npm run server
-     ```
-   - The backend should be running on `localhost:4000`.
+## Quick Start
 
-#### Step 4: Admin Interface Setup
-1. In a new terminal, navigate to the `Admin` folder:
-   ```bash
-   cd QuickBite/Admin
-   ```
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the admin development server:
-   ```bash
-   npm run dev
-   ```
-4. Access the admin interface via the localhost link in the console.
+### Prerequisites
 
-### 4. Screenshots
-Here is a walkthrough of the "QuickBite" application with screenshots for key functionalities:
+- Node.js 18+
+- MongoDB Atlas account (free M0 cluster)
+- Stripe account (test mode)
+- Git
 
-#### User Interface
-- **Home Page**  
-  ![User Home Page](Project_Screenshots/UserHomePage.png)
+### 1. Clone & Configure
 
-- **Menu**  
-  ![Menu](Project_Screenshots/Menu.png)
+```bash
+git clone https://github.com/viveksharma-13/QuickBite.git
+cd QuickBite/QuickBite-main
 
-- **Cart View**  
-  ![Cart View](Project_Screenshots/Cart_View.png)
+# Backend
+cd Backend
+cp .env.example .env
+# Edit .env with your values
 
-- **My Orders**  
-  ![My Orders](Project_Screenshots/MyOrders.png)
+# Admin
+cd ../Admin
+cp .env.example .env
 
-- **Stripe Payment**  
-  ![Stripe Payment](Project_Screenshots/Stripe_Payment.png)
+# Frontend
+cd ../Frontend
+cp .env.example .env
+```
 
-#### Admin Interface
-- **Add Products**  
-  ![Admin Add Products](Project_Screenshots/Admin_AddProducts.png)
+### 2. Install Dependencies
 
-- **List Items**  
-  ![Admin List Items](Project_Screenshots/Admin_ListItems.png)
+```bash
+# Backend
+cd Backend && npm install
 
-- **Orders View**  
-  ![Admin Orders View](Project_Screenshots/Admin_OrdersView.png)
+# Admin
+cd ../Admin && npm install
 
+# Frontend
+cd ../Frontend && npm install
+```
+
+### 3. Run Locally
+
+```bash
+# Terminal 1 - Backend (port 4000)
+cd Backend && npm run server
+
+# Terminal 2 - Admin (port 5173)
+cd Admin && npm run dev
+
+# Terminal 3 - Frontend (port 5174)
+cd Frontend && npm run dev
+```
+
+---
+
+## Project Structure
+
+```
+QuickBite-main/
+├── Backend/                 # Express.js API
+│   ├── config/
+│   │   └── db.js           # MongoDB connection
+│   ├── controllers/         # Route handlers
+│   ├── middleware/
+│   │   └── auth.js         # JWT verification
+│   ├── models/
+│   │   ├── foodModel.js
+│   │   ├── orderModel.js
+│   │   └── userModel.js
+│   ├── routes/
+│   │   ├── cartRoute.js
+│   │   ├── foodRoute.js
+│   │   ├── orderRoute.js
+│   │   └── userRoute.js
+│   ├── server.js           # Entry point
+│   ├── package.json
+│   └── .env.example
+├── Admin/                   # Admin Dashboard (React + Vite)
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── vite.config.js
+│   └── .env.example
+├── Frontend/                # Customer App (React + Vite)
+│   ├── src/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── main.jsx
+│   ├── package.json
+│   ├── vite.config.js
+│   └── .env.example
+├── Project_Screenshots/     # UI screenshots
+└── README.md
+```
+
+---
+
+## Environment Variables
+
+### Backend (`.env`)
+
+```env
+# MongoDB
+MONGODB_URI=mongodb+srv://user:pass@cluster.mongodb.net/quickbite
+
+# JWT
+JWT_SECRET=your-super-secret-jwt-key-min-32-chars
+
+# Stripe
+STRIPE_SECRET_KEY=sk_test_your_stripe_secret
+STRIPE_WEBHOOK_SECRET=whsec_your_webhook_secret
+
+# Server
+PORT=4000
+NODE_ENV=development
+```
+
+### Admin (`.env`)
+
+```env
+VITE_API_URL=http://localhost:4000
+```
+
+### Frontend (`.env`)
+
+```env
+VITE_API_URL=http://localhost:4000
+VITE_STRIPE_PUBLIC_KEY=pk_test_your_stripe_public
+```
+
+---
+
+## Deployment
+
+### Backend (Render)
+
+1. Create **Web Service** from repository
+2. Root directory: `QuickBite-main/Backend`
+3. Build command: `npm install`
+4. Start command: `node server.js`
+5. Add **MongoDB Atlas** connection string as `MONGODB_URI`
+6. Environment variables:
+   - `JWT_SECRET` → generate: `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
+   - `STRIPE_SECRET_KEY` → from Stripe Dashboard
+   - `STRIPE_WEBHOOK_SECRET` → from Stripe CLI (`stripe listen --forward-to localhost:4000/webhook`)
+
+### Admin Dashboard (Vercel)
+
+1. Import repository in Vercel
+2. Root directory: `QuickBite-main/Admin`
+3. Build command: `npm run build`
+4. Output directory: `dist`
+5. Environment variables:
+   - `VITE_API_URL` = `https://your-api.onrender.com`
+
+### Customer Frontend (Vercel)
+
+1. Import repository in Vercel
+2. Root directory: `QuickBite-main/Frontend`
+3. Build command: `npm run build`
+4. Output directory: `dist`
+5. Environment variables:
+   - `VITE_API_URL` = `https://your-api.onrender.com`
+   - `VITE_STRIPE_PUBLIC_KEY` = from Stripe Dashboard
+
+---
+
+## Demo Mode
+
+Without MongoDB/Stripe credentials:
+- Frontend UI fully functional with mock data
+- Admin dashboard shows sample products/orders
+- API returns mock responses
+- Perfect for UI exploration
+
+---
+
+## API Endpoints
+
+| Method | Path | Description |
+|--------|------|-------------|
+| POST | `/api/user/register` | User registration |
+| POST | `/api/user/login` | User login |
+| GET | `/api/food/list` | List all food items |
+| POST | `/api/food/add` | Add food (admin) |
+| DELETE | `/api/food/remove` | Remove food (admin) |
+| POST | `/api/cart/add` | Add to cart |
+| GET | `/api/cart/get` | Get cart |
+| POST | `/api/order/place` | Place order |
+| GET | `/api/order/user` | User orders |
+| GET | `/api/order/list` | All orders (admin) |
+| PATCH | `/api/order/status` | Update status (admin) |
+| POST | `/api/payment/stripe` | Create Stripe session |
+
+---
+
+## Screenshots
+
+### Customer App
+| Home | Menu | Cart | Orders | Payment |
+|------|------|------|--------|---------|
+| ![Home](Project_Screenshots/UserHomePage.png) | ![Menu](Project_Screenshots/Menu.png) | ![Cart](Project_Screenshots/Cart_View.png) | ![Orders](Project_Screenshots/MyOrders.png) | ![Payment](Project_Screenshots/Stripe_Payment.png) |
+
+### Admin Dashboard
+| Add Products | List Items | Orders |
+|--------------|------------|--------|
+| ![Add](Project_Screenshots/Admin_AddProducts.png) | ![List](Project_Screenshots/Admin_ListItems.png) | ![Orders](Project_Screenshots/Admin_OrdersView.png) |
+
+---
+
+## License
+
+MIT License
+
+---
+
+## Author
+
+**Vivek Sharma** — Full Stack Engineer · AI Engineer · Generative AI · AI Automation
+
+- GitHub: [@viveksharma-13](https://github.com/viveksharma-13)
+- LinkedIn: [vivek-sharma-ai](https://linkedin.com/in/vivek-sharma-ai)
+- Email: vivek.sharma227777@gmail.com
